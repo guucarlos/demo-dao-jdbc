@@ -5,6 +5,7 @@ import br.com.portfolio.model.dao.SellerDao;
 import br.com.portfolio.model.entities.Department;
 import br.com.portfolio.model.entities.Seller;
 
+import java.util.Date;
 import java.util.List;
 
 public class Main {
@@ -29,6 +30,11 @@ public class Main {
         for (Seller obj : list){
             System.out.println(obj);
         }
+
+        System.out.println("\n=== TEST 4: Seller Insert ===");
+        Seller newSeller = new Seller(null, "Greg", "gre@gmail.com", new Date(), 4000.0, department);
+        sellerDao.insert(newSeller);
+        System.out.println("Inserted! New id = " + newSeller.getId());
 
     }
 }
